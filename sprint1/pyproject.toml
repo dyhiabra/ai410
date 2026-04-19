@@ -1,0 +1,27 @@
+[project]
+name = "pomodoro-orchestrator"
+version = "0.1.0"
+description = "Terminal-based Pomodoro timer integrated with a persistent task list"
+requires-python = ">=3.12"
+dependencies = [
+    "rich>=13.0",
+    "platformdirs>=4.0",
+    "readchar>=4.0",
+]
+
+[project.scripts]
+pomodoro = "pomodoro_orchestrator.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
